@@ -26,8 +26,8 @@ h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
 .btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 22px;border-radius:12px;border:0;background:var(--blue);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px -10px rgba(47,98,245,.8);transition:transform .2s,background .2s}
 .btn:hover{transform:translateY(-2px);background:#3d6dff}
 .btn svg{width:17px;height:17px}
-.topo{background-image:url(img/topo-dark.png);background-size:1600px auto;background-position:center top}
-.topo-l{background-image:url(img/topo-light.png);background-size:1600px auto}
+.topo{background-image:url(topo-dark.png);background-size:1600px auto;background-position:center top}
+.topo-l{background-image:url(topo-light.png);background-size:1600px auto}
 .rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
 :focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
@@ -73,9 +73,9 @@ h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
 </style>
 <header class="hero" id="inicio">
   <div class="scene" id="scene">
-    <div class="hbox" id="bx1"><img src="img/hero.jpg" alt="Cristian frente al mar al atardecer"></div>
+    <div class="hbox" id="bx1"><img src="hero.jpg" alt="Cristian frente al mar al atardecer"></div>
     <div class="ttl"><div><h1 id="wt">BIENVENIDO A MI<br>PORTAFOLIO</h1></div></div>
-    <div class="hbox" id="bx2" aria-hidden="true"><img class="per" src="img/hero-person.png" alt=""></div>
+    <div class="hbox" id="bx2" aria-hidden="true"><img class="per" src="hero-person.png" alt=""></div>
     <div class="vig" id="vig"></div>
     <div class="shade" id="shade"></div>
     <div class="scroll-cue" id="cue" aria-hidden="true"></div>
@@ -288,7 +288,7 @@ footer{text-align:center;color:var(--grey);font-size:13px;padding:10px 16px 40px
         <a href="https://www.linkedin.com/in/cristian-mestanza-ortiz-9a9318395/" target="_blank" rel="noopener"><span class="ico" style="background:#0a66c2"><i class="devicon-linkedin-plain"></i></span><span><b>Conectemos</b><small>en LinkedIn</small></span><span class="ex">↗</span></a>
         <a href="https://github.com/CrisMestanza?tab=repositories" target="_blank" rel="noopener"><span class="ico" style="background:#181717"><i class="si si-github"></i></span><span><b>GitHub</b><small>@CrisMestanza</small></span><span class="ex">↗</span></a>
         <a href="#contacto" id="gm"><span class="ico" style="background:#ea4335"><i class="si si-gmail"></i></span><span><b>Correo</b><small>cristianmestanzaortiz870@gmail.com</small></span><span class="ex" id="gms">Copiar</span></a>
-        <figure class="mep"><img src="img/titulo.jpg" alt="Cristian con su título de Ingeniero de Sistemas e Informática en la UNSM"><figcaption>Obtención de título universitario · UNSM</figcaption></figure>
+        <figure class="mep"><img src="titulo.jpg" alt="Cristian con su título de Ingeniero de Sistemas e Informática en la UNSM"><figcaption>Obtención de título universitario · UNSM</figcaption></figure>
       </div>
     </div>
     <div class="cd why">
@@ -668,16 +668,16 @@ def pronosticar_tienda(df_tienda: pd.DataFrame, horizonte=28):
 const CATS={clientes:['Clientes y negocio','#e0457b'],mlops:['MLOps y forecasting','#2f62f5'],vision:['Visión por computadora','#e3a008'],riesgo:['Finanzas','#10a37f']};
 
 const EDU=[
- {lo:'img/upc.png',o:'UPC',d:'2026 – Presente',r:'Maestría en Ciencia de Datos',s:'Universidad Peruana de Ciencias Aplicadas',t:'Posgrado'},
- {lo:'img/unsm.png',o:'Universidad Nacional de San Martín',d:'2021 – 2025',r:'Ingeniero de Sistemas e Informática',s:'UNSM',t:'Titulado',b:['Primer puesto en cómputo general de la facultad','Primer puesto 2022-II (promedio 16.67) y segundo puesto 2025-I (15.86)','Tesis sustentada con nota 20: aprendizaje automático no supervisado aplicado en el Hospital II-2 Tarapoto']},
+ {lo:'upc.png',o:'UPC',d:'2026 – Presente',r:'Maestría en Ciencia de Datos',s:'Universidad Peruana de Ciencias Aplicadas',t:'Posgrado'},
+ {lo:'unsm.png',o:'Universidad Nacional de San Martín',d:'2021 – 2025',r:'Ingeniero de Sistemas e Informática',s:'UNSM',t:'Titulado',b:['Primer puesto en cómputo general de la facultad','Primer puesto 2022-II (promedio 16.67) y segundo puesto 2025-I (15.86)','Tesis sustentada con nota 20: aprendizaje automático no supervisado aplicado en el Hospital II-2 Tarapoto']},
  {lx:['UNP','#b0123a'],o:'Universidad Nacional de Piura',d:'Jul – Nov 2024',r:'Diplomado de Especialización en Ciencia de Datos con Python',s:'480 horas académicas',t:'Diplomado'},
- {lo:'img/ibm.png',o:'IBM · Coursera',d:'2025',r:'IBM Data Science Professional Certificate',s:'12 cursos: Python, SQL, ML, visualización y capstone',t:'Certificación'},
+ {lo:'ibm.png',o:'IBM · Coursera',d:'2025',r:'IBM Data Science Professional Certificate',s:'12 cursos: Python, SQL, ML, visualización y capstone',t:'Certificación'},
  {lx:['RTI','#9f1d2c'],o:'RTI Business College',d:'2025',r:'Certificación PRODIGIO: Power BI avanzado',s:'Más programa de Excel para bases de datos',t:'Certificación'}];
 const EXP=[
- {lo:'img/equans.png',o:'EQUANS Perú',d:'03/2026 – 10/2026',r:'Analista / Científico de Datos',s:'Energía solar rural',t:'Tiempo completo',b:['Clasificación de fallas en sistemas fotovoltaicos','Riesgo de abandono de clientes para priorizar retención','Forecasting de mantenimiento y morosidad · MLflow · Power BI']},
- {lo:'img/akdemic.png',w:1,o:'AKDEMIC',d:'03/2025 – 03/2026',r:'Procesador y modelador de datos',s:'EdTech / SaaS universitario',t:'Tiempo completo',b:['Clasificación de estudiantes en riesgo de deserción','Pipelines ETL/ML y API predictiva en AWS EC2','Segmentación de perfiles estudiantiles (UNSM)']},
+ {lo:'equans.png',o:'EQUANS Perú',d:'03/2026 – 10/2026',r:'Analista / Científico de Datos',s:'Energía solar rural',t:'Tiempo completo',b:['Clasificación de fallas en sistemas fotovoltaicos','Riesgo de abandono de clientes para priorizar retención','Forecasting de mantenimiento y morosidad · MLflow · Power BI']},
+ {lo:'akdemic.png',w:1,o:'AKDEMIC',d:'03/2025 – 03/2026',r:'Procesador y modelador de datos',s:'EdTech / SaaS universitario',t:'Tiempo completo',b:['Clasificación de estudiantes en riesgo de deserción','Pipelines ETL/ML y API predictiva en AWS EC2','Segmentación de perfiles estudiantiles (UNSM)']},
  {lx:['CTC','#0f766e'],o:'CONCYTEC · SIAT',d:'TRL 4',r:'Visión por computadora',s:'Proyecto de investigación',t:'Proyecto',b:['Reconocimiento facial y de placas en video RTSP','Similitud mejorada de 82–88 % a 84–95 %']},
- {lo:'img/unsm.png',o:'Hackathon UNSM',d:'09/2024',r:'Desarrollo de soluciones innovadoras',s:'Universidad Nacional de San Martín',t:'Competencia'}];
+ {lo:'unsm.png',o:'Hackathon UNSM',d:'09/2024',r:'Desarrollo de soluciones innovadoras',s:'Universidad Nacional de San Martín',t:'Competencia'}];
 const tli=(e,i)=>`<div class="it"><div class="num">${i+1}</div><div><div class="ih">${e.lo?`<img class="lgo${e.w?' wide':''}" src="${e.lo}" alt="">`:`<span class="lgx" style="--c:${e.lx[1]}">${e.lx[0]}</span>`}${e.w?'':`<span class="org">${e.o}</span>`}<span class="dt">${e.d}</span></div><div class="rl">${e.r}</div><div class="sub">${e.s}<em>${e.t}</em></div>${e.b?`<ul>${e.b.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div></div>`;
 $('#edu').innerHTML=EDU.map(tli).join('');$('#exp').innerHTML=EXP.map(tli).join('');
 
@@ -687,7 +687,7 @@ const STACK=[['Python','Lenguaje'],['SQL avanzado','CTE, ventanas'],['Pandas','D
 
 /* ---------- carpetas ---------- */
 const FD=[['p',P.length,'Proyectos',['siat','churn','m5']],['c',CERTS.length,'Certificados',['cert-titulo','cert-primer','cert-ibm-pc']],['s',STACK.length,'Tecnologías',['mlops','pd','clv']]];
-$('#folders').innerHTML=FD.map(f=>`<button class="fd rv" type="button" data-t="${f[0]}" aria-label="Ver ${f[2]}"><span class="bk"></span>${f[3].map(i=>`<span class="pp"><img src="img/${i}.jpg" alt="" loading="lazy"></span>`).join('')}<span class="fr"><span><b>${f[1]}</b><small>${f[2]}</small></span><span class="dots">···</span></span></button>`).join('');
+$('#folders').innerHTML=FD.map(f=>`<button class="fd rv" type="button" data-t="${f[0]}" aria-label="Ver ${f[2]}"><span class="bk"></span>${f[3].map(i=>`<span class="pp"><img src="${i}.jpg" alt="" loading="lazy"></span>`).join('')}<span class="fr"><span><b>${f[1]}</b><small>${f[2]}</small></span><span class="dots">···</span></span></button>`).join('');
 $('#folders').addEventListener('click',e=>{const b=e.target.closest('.fd');if(!b)return;setTab(b.dataset.t);$('#portafolio').scrollIntoView({behavior:reduce?'auto':'smooth'})});
 
 /* ---------- portafolio ---------- */
@@ -699,10 +699,10 @@ function render(){
  stk.hidden=true;carw.hidden=false;
  if(tab==='p'){
   filt.innerHTML=[['todos','Todos'],...Object.entries(CATS).map(([k,v])=>[k,v[0]])].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===filtro}">${l}</button>`).join('');
-  car.innerHTML=P.filter(p=>filtro==='todos'||p.c===filtro).map(p=>`<article class="cc"><div class="im"><img src="img/${p.id}.jpg" alt="" loading="lazy"><span class="ct" style="--c:${CATS[p.c][1]}">${CATS[p.c][0]}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="chips">${p.st.slice(0,3).map(chip).join('')}</div><button class="btn" type="button" data-id="${p.id}">Detalles →</button></article>`).join('');
+  car.innerHTML=P.filter(p=>filtro==='todos'||p.c===filtro).map(p=>`<article class="cc"><div class="im"><img src="${p.id}.jpg" alt="" loading="lazy"><span class="ct" style="--c:${CATS[p.c][1]}">${CATS[p.c][0]}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="chips">${p.st.slice(0,3).map(chip).join('')}</div><button class="btn" type="button" data-id="${p.id}">Detalles →</button></article>`).join('');
  }else{
   filt.innerHTML=Object.entries(CG).map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===filtro}">${l}</button>`).join('');
-  car.innerHTML=CERTS.filter(c=>filtro==='todos'||c[3]===filtro).map(c=>`<article class="cc"><div class="im cert"><img src="img/${c[0]}.jpg" alt="${esc(c[1])}" loading="lazy">${c[3]==='r'?'<span class="ct" style="--c:#e3a008">Reconocimiento</span>':c[3]==='t'?'<span class="ct" style="--c:#2f62f5">Título profesional</span>':''}</div><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p><button class="btn" type="button" data-cert="${c[0]}" data-cap="${esc(c[1])}">Ver certificado</button></article>`).join('');
+  car.innerHTML=CERTS.filter(c=>filtro==='todos'||c[3]===filtro).map(c=>`<article class="cc"><div class="im cert"><img src="${c[0]}.jpg" alt="${esc(c[1])}" loading="lazy">${c[3]==='r'?'<span class="ct" style="--c:#e3a008">Reconocimiento</span>':c[3]==='t'?'<span class="ct" style="--c:#2f62f5">Título profesional</span>':''}</div><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p><button class="btn" type="button" data-cert="${c[0]}" data-cap="${esc(c[1])}">Ver certificado</button></article>`).join('');
  }
  car.scrollLeft=0;
 }
@@ -716,11 +716,11 @@ render();
 
 const dlg=$('#dlg'),lbx=$('#lbx');
 let CASOS=null;
-async function casos(){if(CASOS)return CASOS;try{const r=await fetch('data/casos.json');CASOS=await r.json()}catch(e){CASOS={}}return CASOS}
+async function casos(){if(CASOS)return CASOS;try{const r=await fetch('casos.json');CASOS=await r.json()}catch(e){CASOS={}}return CASOS}
 const hl=el=>{try{window.Prism&&Prism.highlightElement(el)}catch(e){}};
 const cpy=async(t,b)=>{try{await navigator.clipboard.writeText(t);b.textContent='Copiado ✓'}catch(e){b.textContent='Selecciona y copia'}};
 async function openP(id){const p=P.find(x=>x.id===id);if(!p)return;const c=CATS[p.c];
- $('#dimg').src='img/'+p.id+'.jpg';const ct=$('#dcat');ct.textContent=c[0];ct.style.setProperty('--c',c[1]);
+ $('#dimg').src=''+p.id+'.jpg';const ct=$('#dcat');ct.textContent=c[0];ct.style.setProperty('--c',c[1]);
  $('#dt').textContent=p.t;$('#dstack').innerHTML=p.st.map(chip).join('');
  $('#db').innerHTML='<p class="note">Cargando el caso…</p>';if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
  const k=(await casos())[id];
@@ -748,14 +748,14 @@ async function openP(id){const p=P.find(x=>x.id===id);if(!p)return;const c=CATS[
  $('#cpall').onclick=e=>cpy(k.full,e.currentTarget);
  $('#db .ctabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#db .ctabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('#db .cv').forEach(v=>v.hidden=v.dataset.p!==b.dataset.v);$('.mh').scrollIntoView({block:'start'})};
 }
-$('#car').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)return openP(b.dataset.id);const c=e.target.closest('[data-cert]');if(c){$('#lbimg').src='img/'+c.dataset.cert+'.jpg';$('#lbcap').textContent=c.dataset.cap||'';lbx.showModal()}});
+$('#car').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)return openP(b.dataset.id);const c=e.target.closest('[data-cert]');if(c){$('#lbimg').src=''+c.dataset.cert+'.jpg';$('#lbcap').textContent=c.dataset.cap||'';lbx.showModal()}});
 [dlg,lbx].forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
 
 /* ---------- galería ---------- */
 const GAL=[['gal-equans','Equipo EQUANS',3,3,-6,'3/4'],['gal-upc','Clases de la Maestría en la UPC',36,2,3,'16/10'],['gal-akdemic','Equipo AKDEMIC',72,5,5,'4/3'],['gal-siat','SIAT · reconocimiento facial',77,52,-4,'4/3'],['gal-puesto','Primer puesto de mi facultad',3,56,6,'3/4'],['gal-tesis','Nota 20 en mi sustentación de tesis',30,66,-3,'16/9','wide'],['gal-grad','Graduación UNSM 2025',57,58,4,'3/4']];
-$('#gals').insertAdjacentHTML('beforeend',GAL.map((g,i)=>`<figure class="ph ${g[6]||''}" data-i="${i}" tabindex="0" role="button" aria-label="Ampliar: ${g[1]}" style="left:${g[2]}%;top:${g[3]}%;--r:${g[4]}deg;--ar:${g[5]};margin:0"><img src="img/${g[0]}.jpg" alt="${g[1]}" loading="lazy"><span>${g[1]}</span></figure>`).join(''));
+$('#gals').insertAdjacentHTML('beforeend',GAL.map((g,i)=>`<figure class="ph ${g[6]||''}" data-i="${i}" tabindex="0" role="button" aria-label="Ampliar: ${g[1]}" style="left:${g[2]}%;top:${g[3]}%;--r:${g[4]}deg;--ar:${g[5]};margin:0"><img src="${g[0]}.jpg" alt="${g[1]}" loading="lazy"><span>${g[1]}</span></figure>`).join(''));
 
-const openPh=f=>{const g=GAL[+f.dataset.i];$('#lbimg').src='img/'+g[0]+'.jpg';$('#lbimg').alt=g[1];$('#lbcap').textContent=g[1];lbx.showModal()};
+const openPh=f=>{const g=GAL[+f.dataset.i];$('#lbimg').src=''+g[0]+'.jpg';$('#lbimg').alt=g[1];$('#lbcap').textContent=g[1];lbx.showModal()};
 $('#gals').addEventListener('click',e=>{const f=e.target.closest('.ph');if(f)openPh(f)});
 $('#gals').addEventListener('keydown',e=>{const f=e.target.closest('.ph');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPh(f)}});
 
@@ -778,7 +778,7 @@ fetch('cv.pdf',{method:'HEAD'}).then(r=>{if(r.ok){const b=$('#cvbtn');b.href='cv
  const mk=document.createElement('canvas');mk.width=W;mk.height=H;const mx=mk.getContext('2d');
  const ly=document.createElement('canvas');ly.width=W;ly.height=H;const lx=ly.getContext('2d');
  const a=new Image(),b=new Image();let ready=0,last=0,run=false,cur=null;
- a.onload=b.onload=()=>{if(++ready===2){paint();demo()}};a.src='img/me.png';b.src='img/me-hero.png';
+ a.onload=b.onload=()=>{if(++ready===2){paint();demo()}};a.src='me.png';b.src='me-hero.png';
  function dot(x,y,r=85){const g=mx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.55,'rgba(0,0,0,.9)');g.addColorStop(1,'rgba(0,0,0,0)');mx.fillStyle=g;mx.beginPath();mx.arc(x,y,r,0,7);mx.fill();last=performance.now();if(!run){run=true;requestAnimationFrame(loop)}}
  function paint(){ctx.clearRect(0,0,W,H);ctx.drawImage(a,0,0,W,H);lx.globalCompositeOperation='source-over';lx.clearRect(0,0,W,H);lx.drawImage(b,0,0,W,H);lx.globalCompositeOperation='destination-in';lx.drawImage(mk,0,0);ctx.drawImage(ly,0,0);
   if(cur){ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(cur[0],cur[1],34,0,7);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cur[0],cur[1],5,0,7);ctx.fill()}}
