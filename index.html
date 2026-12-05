@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cristian Mestanza · Data Scientist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-icons-font@v14/font/simple-icons.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/devicon@2.16.0/devicon.min.css">
+<style>
+/* VOICE: portafolio narrativo que se recorre con el scroll, como el video de referencia
+   IDEA: un viaje: paisaje nocturno → sobre mí en mapa topográfico → carpetas → portafolio claro
+   PICTURE: tu foto recortada que, al pasar el cursor, se pinta como modelo 3D holográfico
+   COLOUR and TYPE: azul noche #070b16, azul eléctrico #2f62f5, claro #f3f4f6; Plus Jakarta Sans 800
+   LAYOUT: escenas a pantalla completa con sticky + scroll, tarjetas blancas en la parte clara */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:dark;--navy:#070b16;--navy2:#0d1324;--blue:#2f62f5;--blue2:#5b86ff;--ink:#f4f6fb;--mute:#9aa4bd;--light:#f3f4f6;--dark:#14161c;--grey:#6b7280}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;background:var(--navy);overflow-x:clip}
+body{margin:0;background:var(--navy);color:var(--ink);font:16px/1.65 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.wrap{max-width:1160px;margin:0 auto;padding:0 max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 22px;border-radius:12px;border:0;background:var(--blue);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:0 10px 30px -10px rgba(47,98,245,.8);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:#3d6dff}
+.btn svg{width:17px;height:17px}
+.topo{background-image:url(img/topo-dark.png);background-size:1600px auto;background-position:center top}
+.topo-l{background-image:url(img/topo-light.png);background-size:1600px auto}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s,transform .9s}.rv.in{opacity:1;transform:none}
+:focus-visible{outline:2px solid var(--blue2);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:2px;padding:6px;border-radius:999px;background:rgba(10,15,30,.55);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(14px);transition:background .4s,border-color .4s,box-shadow .4s}
+.nav a{position:relative;z-index:1;min-height:40px;display:flex;align-items:center;padding:0 clamp(12px,2vw,20px);border-radius:999px;font-weight:700;font-size:14px;text-decoration:none;color:#fff;transition:color .3s;white-space:nowrap}
+.nav .ind{position:absolute;top:6px;bottom:6px;left:6px;width:80px;border-radius:999px;background:var(--blue);box-shadow:0 6px 20px -4px rgba(47,98,245,.8);transition:left .45s cubic-bezier(.5,1.6,.4,1),width .45s cubic-bezier(.5,1.6,.4,1)}
+.nav .ind.on a{color:#fff}
+.nav.lt{background:rgba(255,255,255,.85);border-color:rgba(0,0,0,.06);box-shadow:0 10px 30px -12px rgba(0,0,0,.25)}
+.nav.lt a{color:var(--dark)}.nav.lt a.act{color:#fff}
+.mascot{position:absolute;top:-24px;left:0;width:30px;height:30px;transition:left .5s cubic-bezier(.5,1.6,.4,1);pointer-events:none}
+.mascot .b{position:absolute;inset:0;border-radius:50% 50% 46% 46%;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.35);animation:bob 2.4s ease-in-out infinite}
+.mascot .b::after{content:"";position:absolute;left:50%;bottom:-5px;width:9px;height:9px;margin-left:-4px;background:#fff;transform:rotate(45deg);border-radius:2px}
+.mascot i{position:absolute;top:11px;width:6px;height:7px;border-radius:50%;background:#111;transition:transform .15s}
+.mascot i:nth-child(2){left:8px}.mascot i:nth-child(3){right:8px}
+@keyframes bob{50%{transform:translateY(-3px)}}
+@media(max-width:480px){.nav a{font-size:13px;padding:0 10px}}
+</style>
+<nav class="nav" id="nav">
+  <span class="ind" id="ind"></span>
+  <span class="mascot" id="mascot" aria-hidden="true"><span class="b"></span><i></i><i></i></span>
+  <a href="#inicio" data-s="inicio">Inicio</a><a href="#sobre" data-s="sobre">Sobre mí</a><a href="#portafolio" data-s="portafolio">Portafolio</a><a href="#contacto" data-s="contacto">Contacto</a>
+</nav>
+
+<style>
+.hero{height:230vh;position:relative}
+.scene{position:sticky;top:0;height:100vh;overflow:hidden;background:#1b2a44}
+.hbox{position:absolute;left:50%;top:50%;width:max(100vw,177.7vh);aspect-ratio:1672/941;transform:translate(-50%,-50%);will-change:transform}
+.hbox>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hbox .per{inset:auto;left:44.856%;top:38.895%;width:11.902%;height:auto}
+.ttl{position:absolute;inset:0;display:grid;place-items:start center;padding-top:30vh;text-align:center;pointer-events:none}
+.ttl h1{font-size:clamp(40px,7.4vw,112px);font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1;text-shadow:0 8px 40px rgba(0,0,0,.35);opacity:0;will-change:transform}
+.vig{position:absolute;inset:-10%;pointer-events:none;background:radial-gradient(ellipse 58% 62% at 50% 52%,transparent 55%,rgba(3,8,18,.92) 100%);will-change:transform}
+.shade{position:absolute;inset:0;background:var(--navy);opacity:0;pointer-events:none}
+.scroll-cue{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);width:26px;height:42px;border:2px solid rgba(255,255,255,.7);border-radius:14px}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:cue 1.6s infinite}
+@keyframes cue{to{transform:translateY(14px);opacity:0}}
+@media(max-aspect-ratio:1/1){.ttl{padding-top:26vh}}
+</style>
+<header class="hero" id="inicio">
+  <div class="scene" id="scene">
+    <div class="hbox" id="bx1"><img src="img/hero.jpg" alt="Cristian frente al mar al atardecer"></div>
+    <div class="ttl"><div><h1 id="wt">BIENVENIDO A MI<br>PORTAFOLIO</h1></div></div>
+    <div class="hbox" id="bx2" aria-hidden="true"><img class="per" src="img/hero-person.png" alt=""></div>
+    <div class="vig" id="vig"></div>
+    <div class="shade" id="shade"></div>
+    <div class="scroll-cue" id="cue" aria-hidden="true"></div>
+  </div>
+</header>
+
+<style>
+.about{position:relative;padding:40px 0 60px}
+.abt{position:sticky;top:90px;text-align:center;font-size:clamp(40px,6vw,76px);font-weight:800;color:#d9def0;z-index:0;padding-bottom:20px}
+.abrow{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,.85fr);gap:24px;align-items:center;min-height:calc(100vh - 120px);background:linear-gradient(transparent,var(--navy) 18%);padding-top:40px}
+.hi{font-size:clamp(40px,5.4vw,70px);font-weight:800;color:var(--blue);letter-spacing:-.02em}
+.nm{font-size:clamp(40px,5.4vw,70px);font-weight:800;line-height:1.02;letter-spacing:-.02em}
+.role{margin:16px 0 26px;font-weight:600;font-size:clamp(16px,1.5vw,19px);color:var(--mute);min-height:1.6em}
+.role span{color:#fff}.role i{display:inline-block;width:2px;height:1.05em;background:var(--blue2);vertical-align:-3px;margin-left:3px;animation:bl 1s steps(1) infinite}
+@keyframes bl{50%{opacity:0}}
+.me{position:relative;display:grid;place-items:end center;align-self:end}
+.me::before{content:"";position:absolute;left:10%;right:10%;bottom:8%;height:60%;background:radial-gradient(closest-side,rgba(47,98,245,.45),transparent);filter:blur(20px)}
+#brush{position:relative;width:min(100%,440px);height:auto;aspect-ratio:620/817;cursor:none;touch-action:pan-y;display:block}
+.abtx p{margin:0 0 24px;color:#c9d1e6;font-size:clamp(15px,1.3vw,17px);line-height:1.75}
+.abtx b{color:#fff}
+@media(max-width:900px){.abrow{grid-template-columns:minmax(0,1fr);text-align:center;gap:10px}.me{order:-1}#brush{width:min(78vw,360px)}.abtx{max-width:560px;margin:0 auto}.role{margin-bottom:20px}}
+</style>
+<section class="about topo" id="sobre">
+  <h2 class="abt" id="abt">Sobre mí</h2>
+  <div class="wrap abrow" id="abrow">
+    <div>
+      <div class="hi">Hola, soy</div>
+      <h2 class="nm">Cristian<br>Mestanza</h2>
+      <div class="role" aria-live="polite">Trabajo como <span id="typed">especialista en Clasificación</span><i></i></div>
+      <a class="btn" id="cvbtn" href="#trayectoria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Ver CV</a>
+    </div>
+    <div class="me"><canvas id="brush" width="620" height="817" aria-label="Foto de Cristian Mestanza; al pasar el cursor aparece su traje de héroe"></canvas></div>
+    <div class="abtx">
+      <p><b>Ingeniero de Sistemas e Informática titulado por la UNSM</b> y estudiante de la <b>Maestría en Ciencia de Datos en la UPC</b>. Construyo modelos de clasificación y forecasting que predicen fallas, abandono de clientes, morosidad y deserción, y los llevo a producción como APIs que alimentan alertas reales.</p>
+      <a class="btn" href="#portafolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Ver proyectos</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.tr2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);padding-top:60px;padding-bottom:100px}
+.tr2 h3{font-size:22px;font-weight:800;margin-bottom:26px}
+.tl{position:relative}
+.it{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:16px;padding-bottom:30px;opacity:.32;transition:opacity .5s}
+.it.on{opacity:1}
+.it::before{content:"";position:absolute;left:16px;top:36px;bottom:0;width:2px;background:rgba(255,255,255,.12)}
+.it:last-child::before{display:none}
+.num{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;background:#1a2238;color:#cfd6ea;border:1px solid rgba(255,255,255,.12);transition:all .4s}
+.it.on .num{background:#fff;color:var(--navy);box-shadow:0 0 0 6px rgba(255,255,255,.08)}
+.ih{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.lgo{width:32px;height:32px;border-radius:8px;background:#fff;padding:3px;object-fit:contain;flex:none}
+.lgo.wide{width:auto;height:32px;padding:0}
+.lgx{width:32px;height:32px;border-radius:8px;flex:none;display:grid;place-items:center;font:800 11px "JetBrains Mono",monospace;color:#fff;background:var(--c)}
+.org{font-weight:700;font-size:16px}
+.dt{margin-left:auto;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:var(--mute);white-space:nowrap}
+.rl{font-weight:800;font-size:17px;margin-top:8px}
+.sub{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;font-size:13px;color:var(--mute)}
+.sub em{font-style:normal;padding:2px 9px;border-radius:6px;background:rgba(47,98,245,.18);color:#a9c0ff;font-weight:600}
+.it ul{margin:10px 0 0;padding-left:18px;color:#b9c2d9;font-size:14px}
+@media(max-width:860px){.tr2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="topo" id="trayectoria">
+  <div class="wrap tr2">
+    <div><h3>Educación</h3><div class="tl" id="edu"></div></div>
+    <div><h3>Experiencia</h3><div class="tl" id="exp"></div></div>
+  </div>
+</section>
+
+<style>
+.fold{padding:40px 0 140px}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,60px);max-width:1000px;margin:0 auto}
+.fd{position:relative;height:230px;cursor:pointer;border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;perspective:800px}
+.fd .bk{position:absolute;inset:22px 0 0;border-radius:16px;background:linear-gradient(#2a2f3d,#1a1e29);border:1px solid rgba(255,255,255,.08)}
+.fd .bk::before{content:"";position:absolute;right:0;top:-22px;width:52%;height:30px;border-radius:14px 14px 0 0;background:#2a2f3d;border:1px solid rgba(255,255,255,.08);border-bottom:0}
+.fd .pp{position:absolute;left:12%;right:12%;top:46px;height:150px;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 6px 20px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.fd .pp img{width:100%;height:100%;object-fit:cover;display:block}
+.fd .pp:nth-of-type(2){transform:translateY(8px) rotate(-3deg)}.fd .pp:nth-of-type(3){transform:translateY(14px) rotate(3deg)}
+.fd:hover .pp:nth-of-type(1),.fd:focus-visible .pp:nth-of-type(1){transform:translateY(-62px) rotate(-8deg) translateX(-14%)}
+.fd:hover .pp:nth-of-type(2),.fd:focus-visible .pp:nth-of-type(2){transform:translateY(-78px) rotate(1deg)}
+.fd:hover .pp:nth-of-type(3),.fd:focus-visible .pp:nth-of-type(3){transform:translateY(-60px) rotate(9deg) translateX(14%)}
+.fd .fr{position:absolute;left:0;right:0;bottom:0;height:150px;border-radius:16px;background:linear-gradient(rgba(70,76,95,.55),rgba(30,34,46,.85));backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);display:flex;align-items:end;justify-content:space-between;padding:18px;transition:transform .5s}
+.fd:hover .fr{transform:rotateX(-14deg);transform-origin:bottom}
+.fd b{display:block;font-size:30px;font-weight:800;line-height:1}
+.fd small{font-weight:700;font-size:14px;color:#d5dae8}
+.fd .dots{width:44px;height:44px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);display:grid;place-items:center;font-weight:800;letter-spacing:1px}
+@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr);max-width:340px;gap:70px}.fold{padding-top:90px}}
+</style>
+<section class="topo fold">
+  <div class="wrap"><div class="fgrid" id="folders"></div></div>
+</section>
+
+<style>
+.pt{height:190vh;position:relative}
+.pts{position:sticky;top:0;height:100vh;display:grid;place-items:center;overflow:hidden}
+.pts h2{font-size:clamp(60px,15vw,230px);font-weight:800;letter-spacing:-.04em;white-space:nowrap;will-change:transform}
+</style>
+<section class="pt" id="pt"><div class="pts" id="pts"><h2 id="ptt">PORTAFOLIO</h2></div></section>
+
+<style>
+.light{background:var(--light);color:var(--dark);color-scheme:light}
+.port{padding:30px 0 90px;position:relative}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;max-width:560px;margin:0 auto;padding:8px;background:#fff;border-radius:18px;box-shadow:0 14px 40px -18px rgba(0,0,0,.25)}
+.tabs button{min-height:62px;border:0;border-radius:12px;background:transparent;font:inherit;font-weight:700;font-size:14px;color:var(--dark);cursor:pointer;display:grid;place-items:center;gap:2px;transition:background .3s,color .3s;padding:6px}
+.tabs button svg{width:18px;height:18px}
+.tabs button[aria-selected=true]{background:var(--blue);color:#fff;box-shadow:0 8px 20px -8px rgba(47,98,245,.9)}
+.filt{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:22px}
+.filt button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid #dfe2e8;background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--grey);cursor:pointer}
+.filt button[aria-pressed=true]{border-color:var(--blue);color:var(--blue);background:#eef3ff}
+.carw{position:relative;margin-top:30px}
+.car{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(5vw,16px) 30px;scrollbar-width:none;scroll-padding:0 max(5vw,16px)}
+.car::-webkit-scrollbar{display:none}
+.cc{flex:0 0 min(340px,82vw);scroll-snap-align:start;background:#fff;border-radius:18px;padding:14px;box-shadow:0 14px 40px -20px rgba(0,0,0,.35);display:flex;flex-direction:column;transition:transform .3s}
+.cc:hover{transform:translateY(-6px)}
+.cc .im{aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#e9ebef;position:relative}
+.cc .im img{width:100%;height:100%;object-fit:cover;display:block}
+.cc .im.cert{background:#fff;border:1px solid #eef0f4}.cc .im.cert img{object-fit:contain}
+.cc .ct{position:absolute;left:10px;top:10px;font-size:11px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--dark);display:flex;gap:6px;align-items:center}
+.cc .ct::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.cc h3{font-size:19px;font-weight:800;margin:16px 4px 6px;line-height:1.2}
+.cc p{margin:0 4px;color:var(--grey);font-size:14px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cc .chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 4px 0}
+.chips span{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;background:#f1f3f7;color:#3c4150}
+.lg{font-size:14px;line-height:1;width:15px;text-align:center;flex:none}
+.lg.mono{font:800 9px "JetBrains Mono",monospace;width:auto;padding:3px 4px;border-radius:4px;background:var(--c);color:#111}
+.cc .btn{align-self:flex-start;margin:16px 4px 4px;min-height:40px;padding:0 16px;font-size:14px;border-radius:10px}
+.arr{position:absolute;top:42%;width:46px;height:46px;border-radius:50%;border:0;background:var(--blue);color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -6px rgba(47,98,245,.9);z-index:2}
+.arr svg{width:20px;height:20px}
+.arr.l{left:max(2vw,8px)}.arr.r{right:max(2vw,8px)}
+.stk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;padding:10px max(5vw,16px) 30px;max-width:1160px;margin:0 auto}
+.sti{background:#fff;border-radius:16px;padding:20px 12px;text-align:center;box-shadow:0 10px 30px -18px rgba(0,0,0,.3);transition:transform .3s}
+.sti:hover{transform:translateY(-4px)}
+.sti .lg{font-size:38px;width:auto;display:block;margin:0 auto 10px;height:40px;line-height:40px}
+.sti .lg.mono{font-size:14px;display:inline-block;height:auto;line-height:1.2;padding:12px 10px;border-radius:10px;margin-bottom:10px}
+.sti b{font-size:14px}
+.sti small{display:block;color:var(--grey);font-size:12px}
+@media(max-width:600px){.arr{display:none}}
+</style>
+<section class="light topo-l port" id="portafolio">
+  <div class="wrap">
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" aria-selected="true" data-t="p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>Proyectos</button>
+      <button role="tab" aria-selected="false" data-t="c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg>Certificados</button>
+      <button role="tab" aria-selected="false" data-t="s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>Tech Stack</button>
+    </div>
+    <div class="filt" id="filt"></div>
+  </div>
+  <div class="carw" id="carw">
+    <button class="arr l" id="al" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m15 6-6 6 6 6"/></svg></button>
+    <div class="car" id="car"></div>
+    <button class="arr r" id="ar" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="m9 6 6 6-6 6"/></svg></button>
+  </div>
+  <div class="stk" id="stk" hidden></div>
+</section>
+
+<style>
+.gal{height:170vh;position:relative}
+.gals{position:sticky;top:0;height:100vh;overflow:hidden}
+.ph{position:absolute;width:clamp(150px,20vw,270px);background:#fff;padding:8px 8px 10px;cursor:zoom-in;border-radius:6px;box-shadow:0 20px 40px -16px rgba(0,0,0,.45);will-change:transform}
+.ph img{width:100%;aspect-ratio:var(--ar,4/3);object-fit:cover;object-position:50% 25%;display:block;border-radius:3px}
+.ph span{display:block;margin-top:8px;padding:0 2px;font-size:12px;font-weight:700;line-height:1.3;color:#333}
+.ph.wide{width:clamp(200px,27vw,370px)}
+.ph:hover{box-shadow:0 26px 50px -16px rgba(0,0,0,.55)}
+.galt{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none}
+.galt h2{font-size:clamp(34px,5vw,64px);font-weight:800;color:var(--dark)}
+.galt p{margin:8px 0 0;color:var(--grey);font-size:14px}
+</style>
+<section class="light topo-l gal" id="galeria"><div class="gals" id="gals"><div class="galt"><div><h2>Momentos</h2><p>De la universidad al trabajo</p></div></div></div></section>
+
+<style>
+.cont{padding:110px 0 80px}
+.cg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:start}
+.cd{background:#fff;border-radius:22px;padding:clamp(22px,3vw,32px);box-shadow:0 18px 50px -24px rgba(0,0,0,.3)}
+.cd+.cd{margin-top:24px}
+.cd h2{font-size:clamp(26px,3vw,34px);font-weight:800;color:var(--blue)}
+.cd h3{font-size:22px;font-weight:800}
+.cd>p{color:var(--grey);margin:6px 0 20px;font-size:15px}
+.fi{position:relative;margin-bottom:14px}
+.fi svg{position:absolute;left:14px;top:15px;width:18px;height:18px;color:#8b93a5}
+.fi input,.fi textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px 13px 44px;border-radius:12px;border:1px solid transparent;background:#f3f4f7;color:var(--dark);outline:none}
+.fi input:focus,.fi textarea:focus{border-color:var(--blue);background:#fff}
+.fi textarea{min-height:120px;resize:vertical}
+.cd .btn{width:100%;justify-content:center;min-height:50px}
+.fst{font-size:14px;color:var(--grey);margin-top:12px;min-height:1.4em}
+.fst button{border:0;background:none;color:var(--blue);font:inherit;font-weight:700;cursor:pointer;padding:0}
+.fm a{display:flex;align-items:center;gap:14px;padding:12px 4px;border-bottom:1px solid #eef0f4;text-decoration:none}
+.fm a:last-child{border-bottom:0}
+.fm .ico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-size:22px;color:#fff;flex:none}
+.fm b{display:block;font-size:15px}.fm small{color:var(--grey);font-size:13px;overflow-wrap:anywhere}
+.fm .ex{margin-left:auto;color:#9aa1b1}
+.mep{border-radius:16px;overflow:hidden;margin:18px 0 0;background:#fff;border:1px solid #eef0f4}
+.mep img{width:100%;display:block;aspect-ratio:4/3;object-fit:cover;object-position:50% 30%}
+.mep figcaption{padding:12px 14px;font-weight:700;font-size:14px;display:flex;align-items:center;gap:8px}
+.mep figcaption::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.why ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:14px}
+.why li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;align-items:start}
+.why li i{width:42px;height:42px;border-radius:12px;background:#eef3ff;color:var(--blue);display:grid;place-items:center;font-style:normal;font-weight:800}
+.why li b{display:block}.why li span{color:var(--grey);font-size:14px}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px}
+.kp div{background:#f3f6ff;border-radius:14px;padding:16px}
+.kp b{display:block;font-size:26px;font-weight:800;color:var(--blue);white-space:nowrap}.kp small{color:var(--grey);font-size:13px;line-height:1.35;display:block}
+footer{text-align:center;color:var(--grey);font-size:13px;padding:10px 16px 40px}
+@media(max-width:900px){.cg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.kp{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="light topo-l cont" id="contacto">
+  <div class="wrap cg">
+    <div>
+      <div class="cd fm">
+        <h3>Encuéntrame</h3>
+        <a href="https://www.linkedin.com/in/cristian-mestanza-ortiz-9a9318395/" target="_blank" rel="noopener"><span class="ico" style="background:#0a66c2"><i class="devicon-linkedin-plain"></i></span><span><b>Conectemos</b><small>en LinkedIn</small></span><span class="ex">↗</span></a>
+        <a href="https://github.com/CrisMestanza?tab=repositories" target="_blank" rel="noopener"><span class="ico" style="background:#181717"><i class="si si-github"></i></span><span><b>GitHub</b><small>@CrisMestanza</small></span><span class="ex">↗</span></a>
+        <a href="#contacto" id="gm"><span class="ico" style="background:#ea4335"><i class="si si-gmail"></i></span><span><b>Correo</b><small>cristianmestanzaortiz870@gmail.com</small></span><span class="ex" id="gms">Copiar</span></a>
+        <figure class="mep"><img src="img/titulo.jpg" alt="Cristian con su título de Ingeniero de Sistemas e Informática en la UNSM"><figcaption>Obtención de título universitario · UNSM</figcaption></figure>
+      </div>
+    </div>
+    <div class="cd why">
+      <h2>Lo que aporto a tu equipo</h2>
+      <ul>
+        <li><i>01</i><div><b>Modelos de clasificación que se usan</b><span>Fallas en sistemas solares, abandono de clientes, deserción estudiantil y churn, con métricas claras y umbrales pensados para negocio.</span></div></li>
+        <li><i>02</i><div><b>Forecasting reproducible</b><span>Demanda de mantenimiento, morosidad y ventas con pipelines en Scikit-learn, Prophet y validación temporal.</span></div></li>
+        <li><i>03</i><div><b>De notebook a producción</b><span>Experimentos y versiones en MLflow, APIs con FastAPI o Django, contenedores Docker y despliegue en AWS EC2.</span></div></li>
+        <li><i>04</i><div><b>Datos que se entienden</b><span>SQL avanzado, EDA, A/B testing y dashboards en Power BI para que las áreas de negocio actúen.</span></div></li>
+        <li><i>05</i><div><b>Monitoreo y mejora continua</b><span>Data drift con PSI y KS, alertas y reentrenamiento cuando las métricas cambian.</span></div></li>
+      </ul>
+      <div class="kp"><div><b>1.5+</b><small>años modelando datos en empresa</small></div><div><b>12</b><small>proyectos con código</small></div><div><b>84–95%</b><small>similitud facial en SIAT</small></div></div>
+    </div>
+  </div>
+</section>
+<footer class="light">© 2026 Cristian Mestanza Ortiz · Data Scientist · Machine Learning · Forecasting</footer>
+
+<style>
+dialog{border:0;padding:0;border-radius:22px;width:min(1000px,95vw);max-height:90vh;background:#fff;color:var(--dark);color-scheme:light;box-shadow:0 40px 120px -20px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(5,8,16,.7);backdrop-filter:blur(5px)}
+.mban{height:220px;overflow:hidden}.mban img{width:100%;height:100%;object-fit:cover;display:block}
+.mh{padding:22px 30px 6px}
+.mh .ct{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:700;color:var(--grey)}
+.mh .ct::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.mh h3{font-size:clamp(22px,3vw,30px);font-weight:800;margin-top:6px}
+.mh .chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+.x{position:absolute;right:14px;top:14px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#111;font-size:22px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:2}
+.mb{padding:14px 30px 30px;display:grid;gap:16px;color:#3a3f4c}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px}
+.box{background:#f5f7fb;border-radius:14px;padding:16px 18px}
+.box h4{margin:0 0 6px;font-size:13px;color:var(--blue)}
+.box ul{margin:0;padding-left:18px}.box li{margin:3px 0}
+.codehead{display:flex;justify-content:space-between;align-items:center;background:#1e2230;border-radius:14px 14px 0 0;padding:8px 10px 8px 14px;font:500 13px "JetBrains Mono",monospace;color:#aab}
+.codehead .dt3{display:flex;gap:6px;margin-right:10px}.codehead .dt3 i{width:11px;height:11px;border-radius:50%;background:#ff5f57}.codehead .dt3 i:nth-child(2){background:#febc2e}.codehead .dt3 i:nth-child(3){background:#28c840}
+.codehead>span{display:flex;align-items:center}
+.codehead button{min-height:34px;padding:0 14px;border-radius:9px;border:0;background:var(--blue);color:#fff;font:700 13px "Plus Jakarta Sans",sans-serif;cursor:pointer}
+pre[class*=language-]{margin:0!important;border-radius:0 0 14px 14px;background:#151823!important;max-height:400px;overflow:auto;padding:16px!important}
+code[class*=language-],pre[class*=language-]{font:13px/1.65 "JetBrains Mono",monospace!important;color:#e6e8ef}
+.note{font-size:12px;color:var(--grey);margin:6px 0 0}
+.ctabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;background:#f1f3f8;border-radius:14px;position:sticky;top:0;z-index:2}
+.ctabs button{min-height:44px;border:0;border-radius:10px;background:none;font:inherit;font-weight:700;font-size:14px;color:#4b5263;cursor:pointer}
+.ctabs button[aria-selected=true]{background:#fff;color:var(--blue);box-shadow:0 4px 14px -6px rgba(0,0,0,.25)}
+.cv{display:grid;gap:16px}
+.kp4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kp4 div{background:#eef3ff;border-radius:14px;padding:14px 16px}
+.kp4 small{display:block;font-size:12px;font-weight:600;color:#4b5263}
+.kp4 b{display:block;font-size:clamp(18px,2.2vw,24px);font-weight:800;color:var(--blue);line-height:1.2;margin-top:2px;overflow-wrap:anywhere}
+.cfig{margin:0;background:#fff;border:1px solid #eef0f4;border-radius:14px;padding:10px}.cfig img{width:100%;display:block}
+.dis{font-size:12.5px;color:#5b6170;background:#fff8e6;border:1px solid #f6e2a8;border-radius:12px;padding:10px 14px;margin:0}
+.cbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;font-size:13px;color:var(--grey);font-weight:600}
+.btn.sm{min-height:38px;padding:0 14px;font-size:13px;border-radius:10px}
+.stp{display:grid;gap:0}
+.sh{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;margin:10px 0 12px}
+.sn{width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:800}
+.sh h4{margin:4px 0 4px;font-size:17px}.sh p{margin:0;color:#4b5263;font-size:14.5px;line-height:1.6}
+.outh{background:#e9ecf3;color:#4b5263;font:700 12px "JetBrains Mono",monospace;padding:6px 14px;border-radius:12px 12px 0 0;margin-top:10px}
+pre.out{margin:0 0 4px;background:#f6f7fb;border:1px solid #e9ecf3;border-radius:0 0 12px 12px;padding:12px 14px;font:12.5px/1.55 "JetBrains Mono",monospace;color:#1f2430;overflow:auto;max-height:340px;white-space:pre}
+.stp .cfig{margin-top:10px}
+@media(max-width:640px){.kp4{grid-template-columns:1fr 1fr}.ctabs button{font-size:12.5px}}
+.lbx{width:auto;max-width:94vw;background:#fff}
+.lbx img{display:block;max-width:94vw;max-height:80vh;width:auto;height:auto;margin:0 auto}
+.lbx p{margin:0;padding:14px 20px;font-weight:700;font-size:16px;color:var(--dark)}
+.lbx p:empty{display:none}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.mh,.mb{padding-inline:18px}.mban{height:160px}}
+</style>
+<dialog id="dlg" aria-labelledby="dt"><button class="x" data-close aria-label="Cerrar">×</button><div class="mban"><img id="dimg" alt=""></div><div class="mh"><span class="ct" id="dcat"></span><h3 id="dt"></h3><div class="chips" id="dstack"></div></div><div class="mb" id="db"></div></dialog>
+<dialog id="lbx" class="lbx" aria-label="Imagen ampliada"><button class="x" data-close aria-label="Cerrar">×</button><img id="lbimg" alt=""><p id="lbcap"></p></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" data-manual></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-sql.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const IC={python:['si si-python','#4b8bbe'],'sql':['devicon-azuresqldatabase-plain','#4fa3ff'],'sql avanzado':['devicon-azuresqldatabase-plain','#4fa3ff'],'cte y ventanas':['devicon-azuresqldatabase-plain','#4fa3ff'],
+pandas:['si si-pandas','#e70488'],numpy:['si si-numpy','#4dabcf'],'scikit-learn':['si si-scikitlearn','#f7931e'],pytorch:['si si-pytorch','#ee4c2c'],opencv:['si si-opencv','#8b7bff'],
+yolo:['si si-yolo','#7aa2ff'],paddleocr:['si si-paddlepaddle','#3d8bfd'],mlflow:['si si-mlflow','#2fa8ff'],'model registry':['si si-mlflow','#2fa8ff'],fastapi:['si si-fastapi','#05b39b'],docker:['si si-docker','#2496ed'],
+'aws ec2':['si si-amazonec2','#ff9900'],django:['si si-django','#44b78b'],react:['si si-react','#61dafb'],git:['si si-git','#f05032'],github:['si si-github','currentColor'],
+matplotlib:['devicon-matplotlib-plain','#5c9bd5'],jupyter:['si si-jupyter','#f37626'],api:['si si-fastapi','#05b39b'],
+'power bi':['m','PBI','#f2c811'],dax:['m','DAX','#f2c811'],'power query':['m','PQ','#f2c811'],excel:['m','XLS','#21a366'],xgboost:['m','XGB','#3ef0a6'],lightgbm:['m','LGB','#9ae66e'],shap:['m','SHAP','#ff6fa0'],statsmodels:['m','SM','#6ea0ff'],prophet:['m','FB','#6ea0ff']};
+const lg=n=>{const k=String(n).toLowerCase().trim();const v=IC[k];if(!v)return '';return v[0]==='m'?`<i class="lg mono" style="--c:${v[2]}">${v[1]}</i>`:`<i class="lg ${v[0]}" style="color:${v[1]}"></i>`};
+const chip=n=>`<span>${lg(n)}${esc(n)}</span>`;
+
+/* ---------- datos ---------- */
+const P=[
+{id:'siat',c:'vision',t:'SIAT: videovigilancia con reconocimiento facial y de placas',
+ d:'Sistema CONCYTEC (TRL 4) que reconoce rostros y placas en video RTSP en tiempo real.',
+ st:['PyTorch','MTCNN','FaceNet','YOLO','PaddleOCR','OpenCV','Django','React'],
+ prob:'Un centro de vigilancia necesitaba identificar personas registradas por DNI y vehículos en varias cámaras a la vez, sin caídas cuando una cámara se desconecta.',
+ how:['Detección con MTCNN y embeddings FaceNet comparados por similitud coseno contra la lista registrada.','Mejor normalización de rostros: la similitud pasó de 82–88 % a 84–95 %.','Gestor de cámaras multihilo con reconexión automática sobre GPU CUDA.','Módulo de placas con YOLO, flujo óptico y PaddleOCR, integrado en una web React con estadísticas, mapas y evidencias.'],
+ m:['Similitud coseno por identidad','Probado en un centro de vigilancia real'],lang:'python',
+ code:`import torch, numpy as np
+from facenet_pytorch import MTCNN, InceptionResnetV1
+
+device = "cuda" if torch.cuda.is_available() else "cpu"
+mtcnn = MTCNN(image_size=160, margin=14, post_process=True, device=device)
+facenet = InceptionResnetV1(pretrained="vggface2").eval().to(device)
+
+def embedding(frame_rgb):
+    face = mtcnn(frame_rgb)              # alinea y normaliza el rostro
+    if face is None:
+        return None
+    with torch.no_grad():
+        e = facenet(face.unsqueeze(0).to(device))
+    return torch.nn.functional.normalize(e).cpu().numpy()[0]
+
+def identificar(e, galeria: dict, umbral=0.80):
+    """galeria = {dni: embedding_promedio}"""
+    dnis, M = zip(*galeria.items())
+    sims = np.stack(M) @ e               # similitud coseno (vectores normalizados)
+    i = int(sims.argmax())
+    return (dnis[i], float(sims[i])) if sims[i] >= umbral else (None, float(sims[i]))`},
+{id:'kpi',c:'clientes',t:'Análisis comercial y KPIs de ventas',
+ d:'SQL avanzado, EDA, A/B testing de campañas y dashboard ejecutivo en Power BI.',
+ st:['SQL','Python','Pandas','Power BI','DAX','Excel'],
+ prob:'Ventas, clientes y productos vivían en tablas separadas; gerencia no tenía una vista única de ticket, recurrencia y margen.',
+ how:['Consultas con CTE, funciones de ventana, subconsultas y joins complejos para consolidar la base.','EDA y pruebas de hipótesis con Pandas; A/B testing para medir el efecto real de campañas.','Modelo estrella y medidas DAX para el seguimiento ejecutivo.'],
+ m:['Ticket promedio','Recurrencia','Margen','p-valor del A/B test'],lang:'sql',
+ code:`WITH ventas_cliente AS (
+  SELECT c.cliente_id,
+         DATE_TRUNC('month', v.fecha)                AS mes,
+         SUM(v.monto)                                AS venta,
+         SUM(v.monto - v.costo)                      AS margen,
+         COUNT(DISTINCT v.pedido_id)                 AS pedidos
+  FROM ventas v
+  JOIN clientes c ON c.cliente_id = v.cliente_id
+  GROUP BY 1, 2
+),
+marcado AS (
+  SELECT *,
+         CASE WHEN LAG(mes) OVER (PARTITION BY cliente_id ORDER BY mes)
+                   IS NOT NULL THEN 1.0 ELSE 0 END   AS es_recurrente
+  FROM ventas_cliente
+)
+SELECT mes,
+       SUM(venta) / NULLIF(SUM(pedidos), 0)          AS ticket_promedio,
+       SUM(margen) / NULLIF(SUM(venta), 0)           AS margen_pct,
+       AVG(es_recurrente)                            AS tasa_recurrencia,
+       SUM(venta) - LAG(SUM(venta)) OVER (ORDER BY mes) AS var_mensual
+FROM marcado
+GROUP BY mes
+ORDER BY mes;`},
+{id:'pd',c:'riesgo',t:'Credit Scoring: modelo de probabilidad de incumplimiento',
+ d:'Scorecard con WoE/IV y validación bajo enfoque de Model Risk.',
+ st:['Python','Scikit-learn','Regresión logística','XGBoost','WoE/IV','MLflow'],
+ prob:'Estimar la probabilidad de incumplimiento (PD) de cada solicitante con un modelo explicable y auditable.',
+ how:['Binning de variables y selección por Weight of Evidence e Information Value.','Regresión logística convertida a scorecard por puntos; XGBoost como challenger.','Validación: backtesting, estabilidad poblacional (PSI/CSI), calibración y documentación de supuestos y limitaciones.'],
+ m:['AUC','Gini','KS','PSI / CSI'],lang:'python',
+ code:`import numpy as np, pandas as pd
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import roc_auc_score
+from scipy.stats import ks_2samp
+
+def woe_iv(df, var, target="default", bins=10):
+    g = df.groupby(pd.qcut(df[var], bins, duplicates="drop"), observed=True)[target]
+    t = pd.DataFrame({"malos": g.sum(), "buenos": g.count() - g.sum()})
+    dist_b, dist_m = t.buenos / t.buenos.sum(), t.malos / t.malos.sum()
+    t["woe"] = np.log((dist_b + 1e-6) / (dist_m + 1e-6))
+    return t, ((dist_b - dist_m) * t.woe).sum()
+
+seleccion = [v for v in candidatas if woe_iv(train, v)[1] > 0.02]
+lr = LogisticRegression(max_iter=1000).fit(X_tr[seleccion], y_tr)
+p = lr.predict_proba(X_te[seleccion])[:, 1]
+
+auc = roc_auc_score(y_te, p)
+gini = 2 * auc - 1
+ks = ks_2samp(p[y_te == 1], p[y_te == 0]).statistic
+score = 600 + 20 / np.log(2) * np.log((1 - p) / p)   # PDO = 20`},
+{id:'el',c:'riesgo',t:'Pérdida esperada: modelos PD, LGD y EAD',
+ d:'EL = PD × LGD × EAD sobre una cartera de consumo, con estrés y sensibilidad.',
+ st:['Python','Scikit-learn','Statsmodels','Pandas','SQL'],
+ prob:'Cuantificar cuánto puede perder una cartera de consumo y cómo cambia ante escenarios adversos, en la lógica de provisiones IFRS 9.',
+ how:['Modelos de regresión para LGD y EAD, combinados con la PD del scorecard.','Análisis de sensibilidad y escenarios de estrés sobre la cartera.','Lo puedes probar en la sección Lab de esta página.'],
+ m:['Pérdida esperada (S/)','EL / exposición','Variación bajo estrés'],lang:'python',
+ code:`import pandas as pd
+
+ESCENARIOS = {"base": (1.00, 1.00), "adverso": (1.35, 1.10), "severo": (1.80, 1.25)}
+
+def perdida_esperada(cartera: pd.DataFrame, pd_mult=1.0, lgd_mult=1.0):
+    pd_ = (cartera.pd * pd_mult).clip(0, 1)
+    lgd = (cartera.lgd * lgd_mult).clip(0, 1)
+    ead = cartera.saldo + cartera.ccf * cartera.linea_no_usada
+    return (pd_ * lgd * ead).sum()
+
+resumen = pd.Series({k: perdida_esperada(cartera, *m)
+                     for k, m in ESCENARIOS.items()}, name="EL")
+print(resumen.map("S/ {:,.0f}".format))`},
+{id:'price',c:'clientes',t:'Pricing y elasticidad precio-demanda',
+ d:'Elasticidad por categoría y simulador de escenarios de precio sobre ingreso y margen.',
+ st:['Python','Pandas','LightGBM','Statsmodels','SQL'],
+ prob:'Saber cuánto cae la demanda si sube el precio, por categoría, antes de mover precios en tienda.',
+ how:['Elasticidad log-log por categoría con Statsmodels.','LightGBM con promociones, estacionalidad y precios de competencia.','Validación temporal con time-series cross-validation y simulación de escenarios de precio.'],
+ m:['Elasticidad por categoría','Ingreso y margen simulados','Error en validación temporal'],lang:'python',
+ code:`import numpy as np, statsmodels.formula.api as smf
+
+df["ln_q"], df["ln_p"] = np.log(df.unidades), np.log(df.precio)
+df["ln_p_comp"] = np.log(df.precio_competencia)
+
+elasticidad = {}
+for cat, d in df.groupby("categoria"):
+    m = smf.ols("ln_q ~ ln_p + ln_p_comp + promo + C(mes)", data=d).fit()
+    elasticidad[cat] = m.params["ln_p"]          # % cambio en Q ante +1 % en P
+
+def simular(cat, base_p, base_q, costo, cambio):
+    p = base_p * (1 + cambio)
+    q = base_q * (1 + cambio) ** elasticidad[cat]
+    return {"precio": p, "ingreso": p * q, "margen": (p - costo) * q}`},
+{id:'churn',c:'clientes',t:'Predicción de fuga de clientes bancarios',
+ d:'Clasificación con XGBoost e interpretabilidad SHAP para acciones de retención.',
+ st:['Python','Scikit-learn','XGBoost','SHAP','MLflow'],
+ prob:'Anticipar qué clientes cancelarán sus productos para actuar antes de que se vayan.',
+ how:['Variables de transaccionalidad, antigüedad, saldos y uso de canales digitales.','XGBoost registrado y comparado en MLflow.','SHAP para encontrar los drivers de fuga y proponer acciones por segmento.'],
+ m:['ROC-AUC','Recall de la clase fuga','Lift por decil'],lang:'python',
+ code:`import mlflow, shap, xgboost as xgb
+from sklearn.metrics import roc_auc_score, recall_score
+
+mlflow.set_experiment("churn-banca")
+with mlflow.start_run(run_name="xgb_v3"):
+    params = dict(n_estimators=600, max_depth=5, learning_rate=0.04,
+                  subsample=0.8, colsample_bytree=0.8,
+                  scale_pos_weight=(y_tr == 0).sum() / (y_tr == 1).sum())
+    model = xgb.XGBClassifier(**params, eval_metric="auc").fit(X_tr, y_tr)
+    p = model.predict_proba(X_te)[:, 1]
+    mlflow.log_params(params)
+    mlflow.log_metrics({"auc": roc_auc_score(y_te, p),
+                        "recall": recall_score(y_te, p > 0.5)})
+    mlflow.xgboost.log_model(model, "model")
+
+shap_values = shap.TreeExplainer(model)(X_te)
+shap.plots.beeswarm(shap_values, max_display=12)   # drivers de fuga`},
+{id:'fraud',c:'riesgo',t:'Detección de fraude en transacciones',
+ d:'Datos muy desbalanceados, umbral por costo de error y API en Docker.',
+ st:['Python','Scikit-learn','XGBoost','SMOTE','SHAP','FastAPI','Docker'],
+ prob:'Detectar transacciones fraudulentas casi en tiempo real cuando el fraude es una fracción mínima de los datos.',
+ how:['SMOTE y class weights para el desbalance.','Optimización precision-recall y umbral elegido según el costo de cada tipo de error.','API REST con FastAPI en Docker para scoring de transacciones.'],
+ m:['PR-AUC','Precision y recall en el umbral','Costo total esperado'],lang:'python',
+ code:`import numpy as np
+from imblearn.pipeline import Pipeline
+from imblearn.over_sampling import SMOTE
+from xgboost import XGBClassifier
+
+pipe = Pipeline([("smote", SMOTE(sampling_strategy=0.1, random_state=42)),
+                 ("clf", XGBClassifier(n_estimators=400, max_depth=6))])
+pipe.fit(X_tr, y_tr)
+p = pipe.predict_proba(X_val)[:, 1]
+
+COSTO_FN, COSTO_FP = 250.0, 5.0      # fraude no detectado vs. bloqueo innecesario
+umbrales = np.linspace(0.01, 0.99, 99)
+costos = [COSTO_FN * ((p < u) & (y_val == 1)).sum() +
+          COSTO_FP * ((p >= u) & (y_val == 0)).sum() for u in umbrales]
+umbral_optimo = umbrales[int(np.argmin(costos))]`},
+{id:'cob',c:'riesgo',t:'Propensión de pago y priorización de cobranza',
+ d:'Probabilidad de pago por tramo de mora para ordenar la gestión del día.',
+ st:['Python','Scikit-learn','LightGBM','SQL','Power BI'],
+ prob:'El equipo de cobranza no alcanza a llamar a todos: hay que saber a quién llamar primero.',
+ how:['Clasificación por bucket de días de atraso.','Variables de comportamiento de pago, contactabilidad y saldo.','Ranking diario y seguimiento de la gestión en Power BI.'],
+ m:['AUC por bucket','Recupero por decil de score'],lang:'python',
+ code:`import lightgbm as lgb, pandas as pd
+
+feats = ["dias_atraso", "pagos_ult_6m", "pct_pagado", "contactos_efectivos",
+         "promesas_rotas", "saldo", "antiguedad_meses"]
+df["bucket"] = pd.cut(df.dias_atraso, [0, 30, 60, 90, 9999],
+                      labels=["1-30", "31-60", "61-90", "90+"])
+
+modelos = {b: lgb.LGBMClassifier(n_estimators=300, learning_rate=0.05)
+              .fit(d[feats], d.pago_30d)
+           for b, d in df[df.split == "train"].groupby("bucket", observed=True)}
+
+hoy = df[df.split == "hoy"].copy()
+hoy["p_pago"] = [modelos[b].predict_proba(r[feats].to_frame().T)[0, 1]
+                 for b, (_, r) in zip(hoy.bucket, hoy.iterrows())]
+hoy["prioridad"] = hoy.p_pago * hoy.saldo          # recupero esperado
+cola = hoy.sort_values("prioridad", ascending=False)`},
+{id:'clv',c:'clientes',t:'Segmentación RFM y Customer Lifetime Value',
+ d:'K-Means sobre RFM y CLV para decidir en quién invertir cada campaña.',
+ st:['Python','RFM','K-Means','SQL','Power BI'],
+ prob:'Tratar igual a todos los clientes desperdicia presupuesto de marketing y fidelización.',
+ how:['Recencia, frecuencia y valor monetario por cliente.','K-Means con número de clusters elegido por codo y silhouette.','CLV por segmento para priorizar campañas comerciales y de retención.'],
+ m:['Silhouette','CLV por segmento'],lang:'python',
+ code:`import pandas as pd
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+
+ref = ventas.fecha.max() + pd.Timedelta(days=1)
+rfm = ventas.groupby("cliente_id").agg(
+    recencia=("fecha", lambda s: (ref - s.max()).days),
+    frecuencia=("pedido_id", "nunique"),
+    monetario=("monto", "sum"))
+
+X = StandardScaler().fit_transform(rfm.apply(lambda c: c.clip(upper=c.quantile(.99))))
+sil = {k: silhouette_score(X, KMeans(k, n_init=10, random_state=0).fit_predict(X))
+       for k in range(2, 9)}
+rfm["segmento"] = KMeans(max(sil, key=sil.get), n_init=10, random_state=0).fit_predict(X)
+
+margen, retencion, descuento = 0.32, 0.65, 0.10
+rfm["clv"] = (rfm.monetario / rfm.frecuencia.clip(lower=1)) * rfm.frecuencia * margen \\
+             * retencion / (1 + descuento - retencion)`},
+{id:'mlops',c:'mlops',t:'Monitoreo de modelos en producción (MLOps)',
+ d:'Detección de data drift con PSI y KS que dispara el reentrenamiento.',
+ st:['Python','MLflow','Docker','FastAPI','AWS EC2'],
+ prob:'Un modelo que fue bueno al desplegarse se degrada en silencio cuando cambian los datos.',
+ how:['Pipeline que compara la distribución de producción con la de entrenamiento (PSI, KS).','Alertas que disparan el reentrenamiento.','Versionado con MLflow Model Registry y despliegue en Docker sobre AWS EC2.'],
+ m:['PSI por variable','KS','Métrica online vs. offline'],lang:'python',
+ code:`import numpy as np
+from scipy.stats import ks_2samp
+
+def psi(ref, act, bins=10):
+    cortes = np.unique(np.quantile(ref, np.linspace(0, 1, bins + 1)))
+    r = np.histogram(ref, cortes)[0] / len(ref) + 1e-6
+    a = np.histogram(np.clip(act, cortes[0], cortes[-1]), cortes)[0] / len(act) + 1e-6
+    return float(np.sum((a - r) * np.log(a / r)))
+
+def reporte_drift(train, prod, cols):
+    out = {}
+    for c in cols:
+        out[c] = {"psi": psi(train[c], prod[c]),
+                  "ks_p": ks_2samp(train[c], prod[c]).pvalue}
+    alertas = [c for c, m in out.items() if m["psi"] > 0.25 or m["ks_p"] < 0.01]
+    return out, alertas
+
+_, alertas = reporte_drift(X_train, X_prod_semana, features)
+if alertas:
+    disparar_reentrenamiento(motivo=alertas)   # job que registra nueva versión en MLflow`},
+{id:'hta',c:'mlops',t:'Clasificación de riesgo en pacientes hipertensos',
+ d:'Multiclase bajo / moderado / alto, de preprocesamiento a API.',
+ st:['Python','Scikit-learn','MLflow','Pipelines','FastAPI'],
+ prob:'Clasificar el nivel de riesgo de un paciente hipertenso para apoyar la priorización clínica.',
+ how:['Pipeline completo de Scikit-learn con preprocesamiento y modelo en un solo objeto.','Comparación de modelos en MLflow con F1-score y recall por clase.','Exposición vía API con FastAPI.'],
+ m:['F1 macro','Recall por clase (sobre todo riesgo alto)'],lang:'python',
+ code:`from fastapi import FastAPI
+from pydantic import BaseModel
+import mlflow.pyfunc, pandas as pd
+
+app = FastAPI(title="Riesgo HTA")
+modelo = mlflow.pyfunc.load_model("models:/riesgo_hta/Production")
+
+class Paciente(BaseModel):
+    edad: int
+    pas: float            # presión sistólica
+    pad: float            # presión diastólica
+    imc: float
+    colesterol: float
+    diabetes: bool
+    fumador: bool
+
+@app.post("/predict")
+def predict(p: Paciente):
+    clase = modelo.predict(pd.DataFrame([p.model_dump()]))[0]
+    return {"riesgo": ["bajo", "moderado", "alto"][int(clase)]}`},
+{id:'m5',c:'mlops',t:'Pronóstico de ventas: competencia M5',
+ d:'Forecasting por tienda con calendario, precios y eventos; API en AWS.',
+ st:['Python','Pandas','Scikit-learn','Prophet','FastAPI','Docker','AWS EC2'],
+ prob:'Pronosticar ventas diarias por tienda para planificar inventario.',
+ how:['Variables de calendario, precios y eventos especiales.','Prophet con regresores y validación temporal.','Evaluación con RMSE y WRMSSE; API FastAPI en Docker sobre AWS EC2.'],
+ m:['RMSE','WRMSSE'],lang:'python',
+ code:`import pandas as pd
+from prophet import Prophet
+
+def pronosticar_tienda(df_tienda: pd.DataFrame, horizonte=28):
+    eventos = (calendario.dropna(subset=["event_name_1"])
+               .rename(columns={"date": "ds", "event_name_1": "holiday"})
+               [["ds", "holiday"]])
+    m = Prophet(holidays=eventos, weekly_seasonality=True,
+                yearly_seasonality=True, changepoint_prior_scale=0.05)
+    m.add_regressor("precio_medio")
+    m.add_regressor("snap")
+    m.fit(df_tienda[["ds", "y", "precio_medio", "snap"]])
+
+    futuro = m.make_future_dataframe(periods=horizonte)
+    futuro = futuro.merge(exogenas, on="ds", how="left").ffill()
+    return m.predict(futuro)[["ds", "yhat", "yhat_lower", "yhat_upper"]].tail(horizonte)`}
+];
+const CATS={clientes:['Clientes y negocio','#e0457b'],mlops:['MLOps y forecasting','#2f62f5'],vision:['Visión por computadora','#e3a008'],riesgo:['Finanzas','#10a37f']};
+
+const EDU=[
+ {lo:'img/upc.png',o:'UPC',d:'2026 – Presente',r:'Maestría en Ciencia de Datos',s:'Universidad Peruana de Ciencias Aplicadas',t:'Posgrado'},
+ {lo:'img/unsm.png',o:'Universidad Nacional de San Martín',d:'2021 – 2025',r:'Ingeniero de Sistemas e Informática',s:'UNSM',t:'Titulado',b:['Primer puesto en cómputo general de la facultad','Primer puesto 2022-II (promedio 16.67) y segundo puesto 2025-I (15.86)','Tesis sustentada con nota 20: aprendizaje automático no supervisado aplicado en el Hospital II-2 Tarapoto']},
+ {lx:['UNP','#b0123a'],o:'Universidad Nacional de Piura',d:'Jul – Nov 2024',r:'Diplomado de Especialización en Ciencia de Datos con Python',s:'480 horas académicas',t:'Diplomado'},
+ {lo:'img/ibm.png',o:'IBM · Coursera',d:'2025',r:'IBM Data Science Professional Certificate',s:'12 cursos: Python, SQL, ML, visualización y capstone',t:'Certificación'},
+ {lx:['RTI','#9f1d2c'],o:'RTI Business College',d:'2025',r:'Certificación PRODIGIO: Power BI avanzado',s:'Más programa de Excel para bases de datos',t:'Certificación'}];
+const EXP=[
+ {lo:'img/equans.png',o:'EQUANS Perú',d:'03/2026 – 10/2026',r:'Analista / Científico de Datos',s:'Energía solar rural',t:'Tiempo completo',b:['Clasificación de fallas en sistemas fotovoltaicos','Riesgo de abandono de clientes para priorizar retención','Forecasting de mantenimiento y morosidad · MLflow · Power BI']},
+ {lo:'img/akdemic.png',w:1,o:'AKDEMIC',d:'03/2025 – 03/2026',r:'Procesador y modelador de datos',s:'EdTech / SaaS universitario',t:'Tiempo completo',b:['Clasificación de estudiantes en riesgo de deserción','Pipelines ETL/ML y API predictiva en AWS EC2','Segmentación de perfiles estudiantiles (UNSM)']},
+ {lx:['CTC','#0f766e'],o:'CONCYTEC · SIAT',d:'TRL 4',r:'Visión por computadora',s:'Proyecto de investigación',t:'Proyecto',b:['Reconocimiento facial y de placas en video RTSP','Similitud mejorada de 82–88 % a 84–95 %']},
+ {lo:'img/unsm.png',o:'Hackathon UNSM',d:'09/2024',r:'Desarrollo de soluciones innovadoras',s:'Universidad Nacional de San Martín',t:'Competencia'}];
+const tli=(e,i)=>`<div class="it"><div class="num">${i+1}</div><div><div class="ih">${e.lo?`<img class="lgo${e.w?' wide':''}" src="${e.lo}" alt="">`:`<span class="lgx" style="--c:${e.lx[1]}">${e.lx[0]}</span>`}${e.w?'':`<span class="org">${e.o}</span>`}<span class="dt">${e.d}</span></div><div class="rl">${e.r}</div><div class="sub">${e.s}<em>${e.t}</em></div>${e.b?`<ul>${e.b.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</div></div>`;
+$('#edu').innerHTML=EDU.map(tli).join('');$('#exp').innerHTML=EXP.map(tli).join('');
+
+const CERTS=[["cert-titulo", "Título profesional: Ingeniero de Sistemas e Informática", "Universidad Nacional de San Martín (UNSM) · Facultad de Ingeniería de Sistemas e Informática · 2026", "t"], ["cert-ibm-pc", "IBM Data Science Professional Certificate", "IBM · Coursera · 12 cursos · 2025", "i"], ["cert-unp", "Diplomado en Ciencia de Datos con Python", "Universidad Nacional de Piura · 480 horas · 2024", "d"], ["cert-pbi", "Formación Avanzada en Power BI", "Certificación PRODIGIO · RTI Business College · 2025", "d"], ["cert-excel", "Programa de Excel para Base de Datos", "RTI Business College · 2025", "d"], ["cert-ibm-01", "Data Scientist Career Guide and Interview Preparation", "Curso IBM · Coursera · 2025", "c"], ["cert-ibm-02", "Tools for Data Science", "Curso IBM · Coursera · 2025", "c"], ["cert-ibm-03", "Python for Data Science, AI & Development", "Curso IBM · Coursera · 2025", "c"], ["cert-ibm-04", "Machine Learning with Python", "Curso IBM · Coursera · 2025", "c"], ["cert-ibm-05", "Generative AI: Elevate Your Data Science Career", "Curso IBM · Coursera · 2025", "c"], ["cert-ibm-06", "Data Visualization with Python", "Curso IBM · Coursera · 2025", "c"], ["cert-ibm-07", "Python Project for Data Science", "Curso IBM · Coursera · 2025", "c"], ["cert-ibm-08", "Data Science Methodology", "Curso IBM · Coursera · 2025", "c"], ["cert-ibm-09", "Data Analysis with Python", "Curso IBM · Coursera · 2025", "c"], ["cert-ibm-10", "Applied Data Science Capstone", "Curso IBM · Coursera · 2025", "c"], ["cert-ibm-11", "What is Data Science?", "Curso IBM · Coursera · 2025", "c"], ["cert-ibm-12", "Databases and SQL for Data Science with Python", "Curso IBM · Coursera · 2025", "c"], ["cert-primer", "Primer puesto · Semestre 2022-II", "UNSM · Facultad de Ingeniería de Sistemas e Informática · promedio 16.67", "r"], ["cert-segundo", "Segundo puesto · Semestre 2025-I", "UNSM · Orden de mérito · promedio 15.86", "r"]];
+const CG={todos:'Todos',t:'Título profesional',i:'Certificado profesional',d:'Diplomado y cursos',c:'Cursos IBM',r:'Reconocimientos'};
+const STACK=[['Python','Lenguaje'],['SQL avanzado','CTE, ventanas'],['Pandas','Datos'],['NumPy','Datos'],['Scikit-learn','ML'],['XGBoost','ML'],['LightGBM','ML'],['Statsmodels','Estadística'],['Prophet','Forecasting'],['SHAP','Interpretabilidad'],['PyTorch','Deep learning'],['OpenCV','Visión'],['YOLO','Detección'],['PaddleOCR','OCR'],['MLflow','MLOps'],['FastAPI','APIs'],['Django','Web'],['Docker','Contenedores'],['AWS EC2','Cloud'],['Git','Versionado'],['GitHub','Código'],['Power BI','BI'],['DAX','BI'],['Power Query','BI'],['Excel','BI'],['Matplotlib','Visualización']];
+
+/* ---------- carpetas ---------- */
+const FD=[['p',P.length,'Proyectos',['siat','churn','m5']],['c',CERTS.length,'Certificados',['cert-titulo','cert-primer','cert-ibm-pc']],['s',STACK.length,'Tecnologías',['mlops','pd','clv']]];
+$('#folders').innerHTML=FD.map(f=>`<button class="fd rv" type="button" data-t="${f[0]}" aria-label="Ver ${f[2]}"><span class="bk"></span>${f[3].map(i=>`<span class="pp"><img src="img/${i}.jpg" alt="" loading="lazy"></span>`).join('')}<span class="fr"><span><b>${f[1]}</b><small>${f[2]}</small></span><span class="dots">···</span></span></button>`).join('');
+$('#folders').addEventListener('click',e=>{const b=e.target.closest('.fd');if(!b)return;setTab(b.dataset.t);$('#portafolio').scrollIntoView({behavior:reduce?'auto':'smooth'})});
+
+/* ---------- portafolio ---------- */
+let tab='p',filtro='todos';
+function render(){
+ const car=$('#car'),carw=$('#carw'),stk=$('#stk'),filt=$('#filt');
+ $$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+ if(tab==='s'){carw.hidden=true;filt.innerHTML='';stk.hidden=false;stk.innerHTML=STACK.map(([n,k])=>`<div class="sti">${lg(n)||'<span class="lg mono" style="--c:#c7d2fe">'+esc(n.slice(0,3).toUpperCase())+'</span>'}<b>${esc(n)}</b><small>${k}</small></div>`).join('');return}
+ stk.hidden=true;carw.hidden=false;
+ if(tab==='p'){
+  filt.innerHTML=[['todos','Todos'],...Object.entries(CATS).map(([k,v])=>[k,v[0]])].map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===filtro}">${l}</button>`).join('');
+  car.innerHTML=P.filter(p=>filtro==='todos'||p.c===filtro).map(p=>`<article class="cc"><div class="im"><img src="img/${p.id}.jpg" alt="" loading="lazy"><span class="ct" style="--c:${CATS[p.c][1]}">${CATS[p.c][0]}</span></div><h3>${esc(p.t)}</h3><p>${esc(p.d)}</p><div class="chips">${p.st.slice(0,3).map(chip).join('')}</div><button class="btn" type="button" data-id="${p.id}">Detalles →</button></article>`).join('');
+ }else{
+  filt.innerHTML=Object.entries(CG).map(([k,l])=>`<button type="button" data-f="${k}" aria-pressed="${k===filtro}">${l}</button>`).join('');
+  car.innerHTML=CERTS.filter(c=>filtro==='todos'||c[3]===filtro).map(c=>`<article class="cc"><div class="im cert"><img src="img/${c[0]}.jpg" alt="${esc(c[1])}" loading="lazy">${c[3]==='r'?'<span class="ct" style="--c:#e3a008">Reconocimiento</span>':c[3]==='t'?'<span class="ct" style="--c:#2f62f5">Título profesional</span>':''}</div><h3>${esc(c[1])}</h3><p>${esc(c[2])}</p><button class="btn" type="button" data-cert="${c[0]}" data-cap="${esc(c[1])}">Ver certificado</button></article>`).join('');
+ }
+ car.scrollLeft=0;
+}
+function setTab(t){tab=t;filtro='todos';render()}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.t)});
+$('#filt').addEventListener('click',e=>{const b=e.target.closest('button');if(b){filtro=b.dataset.f;render()}});
+const step=d=>{const c=$('#car');const w=c.querySelector('.cc')?.offsetWidth||320;c.scrollBy({left:d*(w+22),behavior:'smooth'})};
+$('#al').onclick=()=>step(-1);$('#ar').onclick=()=>step(1);
+$('#car').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});$('#car').tabIndex=0;
+render();
+
+const dlg=$('#dlg'),lbx=$('#lbx');
+let CASOS=null;
+async function casos(){if(CASOS)return CASOS;try{const r=await fetch('data/casos.json');CASOS=await r.json()}catch(e){CASOS={}}return CASOS}
+const hl=el=>{try{window.Prism&&Prism.highlightElement(el)}catch(e){}};
+const cpy=async(t,b)=>{try{await navigator.clipboard.writeText(t);b.textContent='Copiado ✓'}catch(e){b.textContent='Selecciona y copia'}};
+async function openP(id){const p=P.find(x=>x.id===id);if(!p)return;const c=CATS[p.c];
+ $('#dimg').src='img/'+p.id+'.jpg';const ct=$('#dcat');ct.textContent=c[0];ct.style.setProperty('--c',c[1]);
+ $('#dt').textContent=p.t;$('#dstack').innerHTML=p.st.map(chip).join('');
+ $('#db').innerHTML='<p class="note">Cargando el caso…</p>';if(!dlg.open)dlg.showModal();dlg.scrollTop=0;
+ const k=(await casos())[id];
+ if(!k){$('#db').innerHTML=`<div class="box"><h4>Problema</h4>${esc(p.prob)}</div>`;return}
+ const fig=k.cells.flatMap(x=>x.img)[0];
+ $('#db').innerHTML=`<div class="ctabs" role="tablist"><button role="tab" aria-selected="true" data-v="r">Resumen y resultados</button><button role="tab" aria-selected="false" data-v="c">Código completo explicado · ${k.cells.length} pasos</button></div>
+ <div class="cv" data-p="r">
+  <div class="box"><h4>Problema</h4>${esc(p.prob)}</div>
+  <div class="kp4">${k.kpis.map(([a,b])=>`<div><small>${esc(a)}</small><b>${esc(b)}</b></div>`).join('')}</div>
+  <div class="box"><h4>Qué se obtuvo</h4><ul>${k.hallazgos.map(h=>`<li>${esc(h)}</li>`).join('')}</ul></div>
+  ${fig?`<figure class="cfig"><img src="${fig}" alt="Gráfico de resultados de ${esc(p.t)}" loading="lazy"></figure>`:''}
+  <div class="box"><h4>Enfoque</h4><ul>${p.how.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+  ${k.nota?`<p class="dis">${esc(k.nota)}</p>`:''}
+  <p class="dis">Demo reproducible: el código genera su propio dataset sintético con semilla fija y todas las cifras salen de ejecutarlo tal cual. No son los datos ni los resultados del proyecto original. Se ejecutó con scikit-learn; donde el proyecto usó XGBoost, LightGBM, SHAP, Prophet o MLflow se indica el equivalente.</p>
+ </div>
+ <div class="cv" data-p="c" hidden>
+  <div class="cbar"><span>${k.cells.length} pasos · ${p.lang==='sql'?'Python + SQL':'Python'} · ejecutado en ${k.secs} s</span><button type="button" class="btn sm" id="cpall">Copiar todo el código</button></div>
+  ${k.cells.map((x,i)=>`<section class="stp"><div class="sh"><span class="sn">${i+1}</span><div><h4>${esc(x.t)}</h4><p>${esc(x.md)}</p></div></div>
+   <div class="codehead"><span><span class="dt3"><i></i><i></i><i></i></span>paso_${i+1}.py</span><button type="button" data-cp="${i}">Copiar</button></div><pre class="language-python"><code class="language-python" data-c="${i}"></code></pre>
+   ${x.out?`<div class="outh">Salida</div><pre class="out" data-o="${i}"></pre>`:''}
+   ${x.img.map(u=>`<figure class="cfig"><img src="${u}" alt="Gráfico del paso ${i+1}" loading="lazy"></figure>`).join('')}</section>`).join('')}
+ </div>`;
+ k.cells.forEach((x,i)=>{const cd=$(`[data-c="${i}"]`);cd.textContent=x.code;hl(cd);const o=$(`[data-o="${i}"]`);if(o)o.textContent=x.out});
+ $('#db').querySelectorAll('[data-cp]').forEach(b=>b.onclick=()=>cpy(k.cells[+b.dataset.cp].code,b));
+ $('#cpall').onclick=e=>cpy(k.full,e.currentTarget);
+ $('#db .ctabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;$$('#db .ctabs button').forEach(x=>x.setAttribute('aria-selected',x===b));$$('#db .cv').forEach(v=>v.hidden=v.dataset.p!==b.dataset.v);$('.mh').scrollIntoView({block:'start'})};
+}
+$('#car').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)return openP(b.dataset.id);const c=e.target.closest('[data-cert]');if(c){$('#lbimg').src='img/'+c.dataset.cert+'.jpg';$('#lbcap').textContent=c.dataset.cap||'';lbx.showModal()}});
+[dlg,lbx].forEach(d=>d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()}));
+
+/* ---------- galería ---------- */
+const GAL=[['gal-equans','Equipo EQUANS',3,3,-6,'3/4'],['gal-upc','Clases de la Maestría en la UPC',36,2,3,'16/10'],['gal-akdemic','Equipo AKDEMIC',72,5,5,'4/3'],['gal-siat','SIAT · reconocimiento facial',77,52,-4,'4/3'],['gal-puesto','Primer puesto de mi facultad',3,56,6,'3/4'],['gal-tesis','Nota 20 en mi sustentación de tesis',30,66,-3,'16/9','wide'],['gal-grad','Graduación UNSM 2025',57,58,4,'3/4']];
+$('#gals').insertAdjacentHTML('beforeend',GAL.map((g,i)=>`<figure class="ph ${g[6]||''}" data-i="${i}" tabindex="0" role="button" aria-label="Ampliar: ${g[1]}" style="left:${g[2]}%;top:${g[3]}%;--r:${g[4]}deg;--ar:${g[5]};margin:0"><img src="img/${g[0]}.jpg" alt="${g[1]}" loading="lazy"><span>${g[1]}</span></figure>`).join(''));
+
+const openPh=f=>{const g=GAL[+f.dataset.i];$('#lbimg').src='img/'+g[0]+'.jpg';$('#lbimg').alt=g[1];$('#lbcap').textContent=g[1];lbx.showModal()};
+$('#gals').addEventListener('click',e=>{const f=e.target.closest('.ph');if(f)openPh(f)});
+$('#gals').addEventListener('keydown',e=>{const f=e.target.closest('.ph');if(f&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openPh(f)}});
+
+/* ---------- contacto ---------- */
+const MAIL='cristianmestanzaortiz870@gmail.com';
+const copy=async(t,el,ok)=>{try{await navigator.clipboard.writeText(t);el.textContent=ok}catch(e){el.textContent='Selecciona y copia'}};
+$('#gm').addEventListener('click',e=>{e.preventDefault();copy(MAIL,$('#gms'),'Copiado ✓')});
+
+
+/* ---------- typed ---------- */
+const roles=['especialista en Clasificación','Data Scientist','Machine Learning Engineer','especialista en Forecasting'];let ri=0,ci=roles[0].length,del=true;const ty=$('#typed');
+if(!reduce)setTimeout(function tick(){if(del){ci--;if(ci<=0){del=false;ri=(ri+1)%roles.length}}else{ci++;if(ci>=roles[ri].length){del=true;ty.textContent=roles[ri];return setTimeout(tick,2000)}}ty.textContent=roles[ri].slice(0,Math.max(0,ci));setTimeout(tick,del?35:70)},2600);
+
+/* CV opcional: si subes cv.pdf, el botón lo abre */
+fetch('cv.pdf',{method:'HEAD'}).then(r=>{if(r.ok){const b=$('#cvbtn');b.href='cv.pdf';b.target='_blank'}}).catch(()=>{});
+
+/* ---------- foto que se pinta en 3D ---------- */
+(function brush(){
+ const cv=$('#brush'),ctx=cv.getContext('2d'),W=cv.width,H=cv.height;
+ const mk=document.createElement('canvas');mk.width=W;mk.height=H;const mx=mk.getContext('2d');
+ const ly=document.createElement('canvas');ly.width=W;ly.height=H;const lx=ly.getContext('2d');
+ const a=new Image(),b=new Image();let ready=0,last=0,run=false,cur=null;
+ a.onload=b.onload=()=>{if(++ready===2){paint();demo()}};a.src='img/me.png';b.src='img/me-hero.png';
+ function dot(x,y,r=85){const g=mx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.55,'rgba(0,0,0,.9)');g.addColorStop(1,'rgba(0,0,0,0)');mx.fillStyle=g;mx.beginPath();mx.arc(x,y,r,0,7);mx.fill();last=performance.now();if(!run){run=true;requestAnimationFrame(loop)}}
+ function paint(){ctx.clearRect(0,0,W,H);ctx.drawImage(a,0,0,W,H);lx.globalCompositeOperation='source-over';lx.clearRect(0,0,W,H);lx.drawImage(b,0,0,W,H);lx.globalCompositeOperation='destination-in';lx.drawImage(mk,0,0);ctx.drawImage(ly,0,0);
+  if(cur){ctx.strokeStyle='rgba(255,255,255,.9)';ctx.lineWidth=3;ctx.beginPath();ctx.arc(cur[0],cur[1],34,0,7);ctx.stroke();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cur[0],cur[1],5,0,7);ctx.fill()}}
+ function loop(t){if(t-last>350){mx.globalCompositeOperation='destination-out';mx.fillStyle='rgba(0,0,0,.035)';mx.fillRect(0,0,W,H);mx.globalCompositeOperation='source-over'}
+  paint();if(t-last<6000||cur)requestAnimationFrame(loop);else{run=false;mx.clearRect(0,0,W,H);paint()}}
+ const pos=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
+ let prev=null;
+ cv.addEventListener('pointermove',e=>{const p=pos(e);cur=p;if(prev){const d=Math.hypot(p[0]-prev[0],p[1]-prev[1]),n=Math.ceil(d/14);for(let i=1;i<=n;i++)dot(prev[0]+(p[0]-prev[0])*i/n,prev[1]+(p[1]-prev[1])*i/n)}else dot(...p);prev=p});
+ cv.addEventListener('pointerleave',()=>{cur=null;prev=null;last=performance.now()});
+ function demo(){if(reduce)return;const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){io2.disconnect();let k=0;const path=t=>[W*(.3+.45*t),H*(.22+.18*Math.sin(t*Math.PI*2))];const iv=setInterval(()=>{k+=.04;dot(...path(k),60);if(k>=1)clearInterval(iv)},30)}},{threshold:.5});io2.observe(cv)}
+})();
+
+/* ---------- reveal + timeline activo ---------- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.rv').forEach(el=>io.observe(el));
+const io3=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'-30% 0px -35% 0px'});
+$$('.it').forEach(el=>io3.observe(el));
+
+/* ---------- nav ---------- */
+const nav=$('#nav'),ind=$('#ind'),masc=$('#mascot'),links=$$('#nav a');
+function setAct(id){links.forEach(a=>a.classList.toggle('act',a.dataset.s===id));const a=links.find(l=>l.dataset.s===id)||links[0];ind.style.left=a.offsetLeft+'px';ind.style.width=a.offsetWidth+'px';masc.style.left=(a.offsetLeft+a.offsetWidth/2-15)+'px'}
+document.addEventListener('pointermove',e=>{const r=masc.getBoundingClientRect(),dx=clamp((e.clientX-r.left-15)/200,-1,1)*2,dy=clamp((e.clientY-r.top-15)/200,-1,1)*2;masc.querySelectorAll('i').forEach(i=>i.style.transform=`translate(${dx}px,${dy}px)`)});
+
+/* ---------- scroll ---------- */
+const vh=()=>innerHeight;
+function onScroll(){
+ // hero
+ const h=$('#inicio').getBoundingClientRect(),p=clamp(-h.top/(h.height-vh()));
+ const zs=reduce?1:1+p*.22,org='translate(-50%,-50%) scale('+zs+')';
+ $('#bx1').style.transform=org;$('#bx2').style.transform=org;
+ $('#bx1').style.transformOrigin=$('#bx2').style.transformOrigin='50% 62%';
+ $('#vig').style.transform=`scale(${1+p*1.6})`;$('#vig').style.opacity=1-clamp(p/.35);
+ const tp=clamp((p-.1)/.28);$('#wt').style.opacity=tp;$('#wt').style.transform=`translateY(${(1-tp)*40}px) scale(${.85+tp*.15})`;
+ $('#shade').style.opacity=clamp((p-.72)/.28);$('#cue').style.opacity=1-clamp(p/.1);
+ // "Sobre mí" título
+ const ar=$('#abrow').getBoundingClientRect();$('#abt').style.opacity=clamp((ar.top-120)/350)*.95+.05;
+ // PORTAFOLIO
+ const pr=$('#pt').getBoundingClientRect(),q=clamp(-pr.top/(pr.height-vh()));
+ const sc=reduce?1:2.6-1.6*clamp(q/.6);$('#ptt').style.transform=`scale(${sc})`;
+ const L=clamp((q-.45)/.4);const mix=(c1,c2)=>c1.map((v,i)=>Math.round(v+(c2[i]-v)*L));
+ const bg=mix([7,11,22],[243,244,246]),fg=mix([255,255,255],[20,22,28]);
+ $('#pts').style.background=`rgb(${bg})`;$('#ptt').style.color=`rgb(${fg})`;$('#ptt').style.opacity=1-clamp((q-.85)/.15)*.9;
+ // galería
+ const gr=$('#galeria').getBoundingClientRect(),gp=clamp(-gr.top/(gr.height-vh()));
+ $$('.ph').forEach((el,i)=>{const sp=[1.2,-1,.8,-1.3,1,-.7,.9][i];el.style.transform=`translate(${(gp-.5)*sp*120}px,${(.5-gp)*(i%2?260:180)}px) rotate(calc(var(--r) + ${(gp-.5)*sp*14}deg)) scale(${.85+gp*.25})`});
+ // nav activo y tema
+ const y=90;let id='inicio';
+ if($('#sobre').getBoundingClientRect().top<y)id='sobre';
+ if($('#pt').getBoundingClientRect().top+vh()*.8<y)id='portafolio';
+ if($('#contacto').getBoundingClientRect().top<y*3)id='contacto';
+ setAct(id);
+ const lightNow=(q>.65&&pr.bottom>40)||$('#portafolio').getBoundingClientRect().top<40;
+ nav.classList.toggle('lt',lightNow);
+}
+let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{onScroll();tk=false})}},{passive:true});
+addEventListener('resize',onScroll);onScroll();
+document.fonts&&document.fonts.ready.then(onScroll);
+}
+</script>
+</body>
+</html>
